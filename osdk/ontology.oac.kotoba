@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3512
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityrenewableenergyoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3512")
+  (:iri-base "https://itonami.cloud/ns/community-renewable-energy-operations#")
+
+  (class :community-renewable-energy-operations/EnergySite
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/siteId)
+    (:required [:community-renewable-energy-operations/siteId :community-renewable-energy-operations/siteName :community-renewable-energy-operations/latitude :community-renewable-energy-operations/longitude :community-renewable-energy-operations/capacityKw :community-renewable-energy-operations/commissionedAt :community-renewable-energy-operations/isActive :community-renewable-energy-operations/dispatchId :community-renewable-energy-operations/settlementId])
+    (:invariant "Every EnergySite must have at least one EnergyAsset linked via siteHasAsset before commissioning.")
+    (:meaning "governed-artifact"))
+
+  (class :community-renewable-energy-operations/GridInterconnection
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/interconnectionId)
+    (:required [:community-renewable-energy-operations/interconnectionId :community-renewable-energy-operations/gridOperatorCode :community-renewable-energy-operations/tariffClass :community-renewable-energy-operations/verifiedAt :community-renewable-energy-operations/isVerified :community-renewable-energy-operations/voltageLevelKv :community-renewable-energy-operations/siteId])
+    (:invariant "A GridInterconnection must have isVerified=true before any BatteryDispatch can be created for the associated site.")
+    (:meaning "policy-gate"))
+
+  (class :community-renewable-energy-operations/BatteryDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/dispatchId)
+    (:required [:community-renewable-energy-operations/dispatchId :community-renewable-energy-operations/dispatchedKwh :community-renewable-energy-operations/dispatchDirection :community-renewable-energy-operations/stabilityScreenScore :community-renewable-energy-operations/dispatchedAt :community-renewable-energy-operations/isScreened :community-renewable-energy-operations/governorId])
+    (:invariant "BatteryDispatch.stabilityScreenScore must be >= GridPolicyGovernor.stabilityThreshold for the active governor to allow dispatch.")
+    (:meaning "safety-invariant"))
+
+  (class :community-renewable-energy-operations/SettlementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/settlementId)
+    (:required [:community-renewable-energy-operations/settlementId :community-renewable-energy-operations/settlementPeriod :community-renewable-energy-operations/totalAmountYen :community-renewable-energy-operations/communityBenefitScore :community-renewable-energy-operations/finalizedAt :community-renewable-energy-operations/isFinalized])
+    (:invariant "A SettlementRecord cannot be finalized (isFinalized=true) unless all BatteryDispatch events for the period have been screened.")
+    (:meaning "financial-invariant"))
+
+  (class :community-renewable-energy-operations/EnergyAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/assetId)
+    (:required [:community-renewable-energy-operations/assetId :community-renewable-energy-operations/assetType :community-renewable-energy-operations/ratedCapacityKw :community-renewable-energy-operations/installedAt :community-renewable-energy-operations/isOperational :community-renewable-energy-operations/maintenanceIntervalDays :community-renewable-energy-operations/siteId])
+    (:invariant "SettlementRecord.communityBenefitScore must be non-negative and recalculated whenever new dispatch data is linked.")
+    (:meaning "impact-tracking"))
+
+  (class :community-renewable-energy-operations/GridPolicyGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:community-renewable-energy-operations/DomainGovernedArtifact])
+    (:primary-key :community-renewable-energy-operations/governorId)
+    (:required [:community-renewable-energy-operations/governorId :community-renewable-energy-operations/policyName :community-renewable-energy-operations/stabilityThreshold :community-renewable-energy-operations/effectiveFrom :community-renewable-energy-operations/isActive :community-renewable-energy-operations/reviewIntervalDays])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance policy record that constrains dispatch and settlement decisions based on grid-stability and regulatory requirements."))
+
+  (relation :community-renewable-energy-operations/siteHasAsset
+    (:from :community-renewable-energy-operations/EnergySite)
+    (:to :community-renewable-energy-operations/EnergyAsset)
+    (:foreign-key :community-renewable-energy-operations/siteId))
+
+  (relation :community-renewable-energy-operations/siteConnectedToGrid
+    (:from :community-renewable-energy-operations/EnergySite)
+    (:to :community-renewable-energy-operations/GridInterconnection)
+    (:foreign-key :community-renewable-energy-operations/siteId))
+
+  (relation :community-renewable-energy-operations/dispatchBelongsToSite
+    (:from :community-renewable-energy-operations/BatteryDispatch)
+    (:to :community-renewable-energy-operations/EnergySite)
+    (:foreign-key :community-renewable-energy-operations/dispatchId))
+
+  (relation :community-renewable-energy-operations/settlementCoversPeriod
+    (:from :community-renewable-energy-operations/SettlementRecord)
+    (:to :community-renewable-energy-operations/EnergySite)
+    (:foreign-key :community-renewable-energy-operations/settlementId))
+
+  (relation :community-renewable-energy-operations/governorConstrainsDispatch
+    (:from :community-renewable-energy-operations/GridPolicyGovernor)
+    (:to :community-renewable-energy-operations/BatteryDispatch)
+    (:foreign-key :community-renewable-energy-operations/governorId))
+
+  (action :community-renewable-energy-operations/register-energy-site
+    (:target :community-renewable-energy-operations/EnergySite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new renewable-energy site with geographic coordinates, capacity, and commissioning date."))
+
+  (action :community-renewable-energy-operations/verify-grid-tariff
+    (:target :community-renewable-energy-operations/GridInterconnection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an interconnection record as tariff-verified after regulatory review."))
+
+  (action :community-renewable-energy-operations/screen-battery-dispatch
+    (:target :community-renewable-energy-operations/BatteryDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies grid-instability screening to a dispatch event and records the stability score."))
+
+  (action :community-renewable-energy-operations/finalize-settlement
+    (:target :community-renewable-energy-operations/SettlementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a settlement record by computing the community-benefit score and locking the financial amount."))
+
+  (action :community-renewable-energy-operations/activate-grid-policy
+    (:target :community-renewable-energy-operations/GridPolicyGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a grid-policy governor record to begin constraining dispatch decisions."))
+
+)
