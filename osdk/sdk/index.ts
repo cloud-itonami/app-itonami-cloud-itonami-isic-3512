@@ -1,22 +1,16 @@
-export {
-  activateGridPolicy,
-  finalizeSettlement,
-  registerEnergySite,
-  screenBatteryDispatch,
-  verifyGridTariff,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BatteryDispatch,
-  EnergyAsset,
-  EnergySite,
-  GridInterconnection,
-  GridPolicyGovernor,
-  SettlementRecord,
+  RepositoryAnchor,
+  Isic3512ConceptNode,
+  Isic3512CrosswalkEdge,
+  Isic3512Receipt,
+  Isic3512SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergySite } from './EnergySite.js';
+import type { Isic3512SchemeEntry } from './Isic3512SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SettlementRecord {
+export namespace Isic3512Receipt {
   export type PropertyKeys =
-    | 'communityBenefitScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'finalizedAt'
     | 'governanceStatus'
-    | 'isFinalized'
-    | 'settlementId'
-    | 'settlementPeriod'
-    | 'totalAmountYen'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly settlements: EnergySite.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommunityBenefitScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly communityBenefitScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +64,45 @@ export namespace SettlementRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FinalizedAt'
-     */
-    readonly finalizedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementId'
+     *   display name: 'ReceiptId'
      */
-    readonly settlementId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SettlementPeriod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly settlementPeriod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmountYen'
+     *   display name: 'RootCid'
      */
-    readonly totalAmountYen: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SettlementRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SettlementRecord, SettlementRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3512Receipt, Isic3512Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SettlementRecord.Props = keyof SettlementRecord.Props,
-  > = $Osdk.Instance<SettlementRecord, OPTIONS, K>;
+    K extends keyof Isic3512Receipt.Props = keyof Isic3512Receipt.Props,
+  > = $Osdk.Instance<Isic3512Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SettlementRecord.Props = keyof SettlementRecord.Props,
+    K extends keyof Isic3512Receipt.Props = keyof Isic3512Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SettlementRecord extends $ObjectTypeDefinition {
+export interface Isic3512Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SettlementRecord';
-  primaryKeyApiName: 'settlementId';
+  apiName: 'Isic3512Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SettlementRecord.ObjectSet;
-    props: SettlementRecord.Props;
-    linksType: SettlementRecord.Links;
-    strictProps: SettlementRecord.StrictProps;
-    requiredProps: 'settlementId';
-    apiName: 'SettlementRecord';
-    description: 'A financial settlement record finalizing energy transactions for a given period, including community-benefit accounting.';
-    displayName: 'Settlement Record';
+    objectSet: Isic3512Receipt.ObjectSet;
+    props: Isic3512Receipt.Props;
+    linksType: Isic3512Receipt.Links;
+    strictProps: Isic3512Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3512Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3512.';
+    displayName: 'ISIC-3512 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      settlements: $ObjectMetadata.Link<EnergySite, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'settlementId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommunityBenefitScore'
+       *   display name: 'CanonicalTargetId'
        */
-      communityBenefitScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +199,45 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinalizedAt'
-       */
-      finalizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'OntologyVerificationState'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementId'
+       *   display name: 'ReceiptId'
        */
-      settlementId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementPeriod'
+       *   display name: 'RepositoryAnchorId'
        */
-      settlementPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmountYen'
+       *   display name: 'RootCid'
        */
-      totalAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SettlementRecord';
+    rid: 'ri.Isic3512Receipt';
     status: 'ACTIVE';
-    titleProperty: 'settlementId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SettlementRecord = {
+export const Isic3512Receipt = {
   type: 'object',
-  apiName: 'SettlementRecord',
+  apiName: 'Isic3512Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'settlementId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SettlementRecord',
+    rid: 'ri.Isic3512Receipt',
   },
-} satisfies SettlementRecord & { internalDoNotUseMetadata: { rid: string } } as SettlementRecord;
+} satisfies Isic3512Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3512Receipt;

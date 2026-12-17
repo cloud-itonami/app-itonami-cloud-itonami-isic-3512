@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,297 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objEnergySite = defineObject({
-  apiName: "EnergySite",
-  displayName: "Energy Site",
-  pluralDisplayName: "Energy Sites",
-  description: "A physical location hosting renewable-energy generation or storage assets, registered under ISIC 3512 transmission and distribution.",
-  primaryKeyPropertyApiName: "siteId",
-  titlePropertyApiName: "siteId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsic3512SchemeEntry = defineObject({
+  apiName: "Isic3512SchemeEntry",
+  displayName: "ISIC-3512 Scheme Entry",
+  pluralDisplayName: "ISIC-3512 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-3512).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    siteId: str(),
-    siteName: str(),
-    latitude: dbl(),
-    longitude: dbl(),
-    capacityKw: dbl(),
-    commissionedAt: ts(),
-    isActive: bool(),
-    dispatchId: str(),
-    settlementId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGridInterconnection = defineObject({
-  apiName: "GridInterconnection",
-  displayName: "Grid Interconnection",
-  pluralDisplayName: "Grid Interconnections",
-  description: "An interconnection agreement linking an energy site to the transmission and distribution grid, including tariff verification status.",
-  primaryKeyPropertyApiName: "interconnectionId",
-  titlePropertyApiName: "interconnectionId",
+export const objIsic3512ConceptNode = defineObject({
+  apiName: "Isic3512ConceptNode",
+  displayName: "ISIC-3512 Concept Node",
+  pluralDisplayName: "ISIC-3512 Concept Nodes",
+  description: "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    interconnectionId: str(),
-    gridOperatorCode: str(),
-    tariffClass: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIsic3512CrosswalkEdge = defineObject({
+  apiName: "Isic3512CrosswalkEdge",
+  displayName: "ISIC-3512 Crosswalk Edge",
+  pluralDisplayName: "ISIC-3512 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISIC-3512 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIsic3512Receipt = defineObject({
+  apiName: "Isic3512Receipt",
+  displayName: "ISIC-3512 Yataverse Receipt",
+  pluralDisplayName: "ISIC-3512 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISIC-3512.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
     verifiedAt: ts(),
-    isVerified: bool(),
-    voltageLevelKv: int(),
-    siteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objBatteryDispatch = defineObject({
-  apiName: "BatteryDispatch",
-  displayName: "Battery Dispatch",
-  pluralDisplayName: "Battery Dispatchs",
-  description: "A dispatch event for stored energy from a battery asset, tracking charge/discharge cycles and grid-stability screening results.",
-  primaryKeyPropertyApiName: "dispatchId",
-  titlePropertyApiName: "dispatchId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    dispatchId: str(),
-    dispatchedKwh: dbl(),
-    dispatchDirection: str(),
-    stabilityScreenScore: dbl(),
-    dispatchedAt: ts(),
-    isScreened: bool(),
-    governorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSettlementRecord = defineObject({
-  apiName: "SettlementRecord",
-  displayName: "Settlement Record",
-  pluralDisplayName: "Settlement Records",
-  description: "A financial settlement record finalizing energy transactions for a given period, including community-benefit accounting.",
-  primaryKeyPropertyApiName: "settlementId",
-  titlePropertyApiName: "settlementId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    settlementId: str(),
-    settlementPeriod: str(),
-    totalAmountYen: dbl(),
-    communityBenefitScore: dbl(),
-    finalizedAt: ts(),
-    isFinalized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEnergyAsset = defineObject({
-  apiName: "EnergyAsset",
-  displayName: "Energy Asset",
-  pluralDisplayName: "Energy Assets",
-  description: "A physical generation or storage asset (solar panel, battery unit, etc.) deployed at an energy site.",
-  primaryKeyPropertyApiName: "assetId",
-  titlePropertyApiName: "assetId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    assetId: str(),
-    assetType: str(),
-    ratedCapacityKw: dbl(),
-    installedAt: ts(),
-    isOperational: bool(),
-    maintenanceIntervalDays: int(),
-    siteId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGridPolicyGovernor = defineObject({
-  apiName: "GridPolicyGovernor",
-  displayName: "Grid Policy Governor",
-  pluralDisplayName: "Grid Policy Governors",
-  description: "A governance policy record that constrains dispatch and settlement decisions based on grid-stability and regulatory requirements.",
-  primaryKeyPropertyApiName: "governorId",
-  titlePropertyApiName: "governorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    governorId: str(),
-    policyName: str(),
-    stabilityThreshold: dbl(),
-    effectiveFrom: ts(),
-    isActive: bool(),
-    reviewIntervalDays: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSiteHasAsset = defineLink({
-  apiName: "siteHasAsset",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objEnergySite,
+    object: objIsic3512SchemeEntry,
     metadata: {
-      apiName: "assets",
-      displayName: "assets",
-      pluralDisplayName: "assets",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnergyAsset,
+    object: objIsic3512ConceptNode,
     metadata: {
-      apiName: "site",
-      displayName: "site",
-      pluralDisplayName: "site",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "siteId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkSiteConnectedToGrid = defineLink({
-  apiName: "siteConnectedToGrid",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objEnergySite,
+    object: objIsic3512ConceptNode,
     metadata: {
-      apiName: "interconnections",
-      displayName: "interconnections",
-      pluralDisplayName: "interconnections",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGridInterconnection,
+    object: objIsic3512CrosswalkEdge,
     metadata: {
-      apiName: "site",
-      displayName: "site",
-      pluralDisplayName: "site",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "siteId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkDispatchBelongsToSite = defineLink({
-  apiName: "dispatchBelongsToSite",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objBatteryDispatch,
+    object: objIsic3512SchemeEntry,
     metadata: {
-      apiName: "dispatches",
-      displayName: "dispatches",
-      pluralDisplayName: "dispatches",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnergySite,
+    object: objIsic3512Receipt,
     metadata: {
-      apiName: "site",
-      displayName: "site",
-      pluralDisplayName: "site",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "dispatchId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkSettlementCoversPeriod = defineLink({
-  apiName: "settlementCoversPeriod",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isic3512ToRepositoryAnchor",
   one: {
-    object: objSettlementRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "settlements",
-      displayName: "settlements",
-      pluralDisplayName: "settlements",
+      apiName: "isic3512GovernedRecords",
+      displayName: "isic3512GovernedRecords",
+      pluralDisplayName: "isic3512GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnergySite,
+    object: objIsic3512SchemeEntry,
     metadata: {
-      apiName: "siteRef4",
-      displayName: "siteRef4",
-      pluralDisplayName: "siteRef4",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "settlementId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkGovernorConstrainsDispatch = defineLink({
-  apiName: "governorConstrainsDispatch",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isic3512ToCanonicalParent",
   one: {
-    object: objGridPolicyGovernor,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "constrainedDispatches",
-      displayName: "constrainedDispatches",
-      pluralDisplayName: "constrainedDispatches",
+      apiName: "isic3512SchemeItems",
+      displayName: "isic3512SchemeItems",
+      pluralDisplayName: "isic3512SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBatteryDispatch,
+    object: objIsic3512SchemeEntry,
     metadata: {
-      apiName: "governor",
-      displayName: "governor",
-      pluralDisplayName: "governor",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "governorId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionRegisterEnergySite = defineCreateObjectAction({
-  objectType: objEnergySite,
-  apiName: "register-energy-site",
-  displayName: "Register Energy Site",
-  description: "Registers a new renewable-energy site with geographic coordinates, capacity, and commissioning date.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsic3512SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISIC-3512 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    siteId: reqStr(),
-    siteName: reqStr(),
-    latitude: reqDbl(),
-    longitude: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -328,17 +363,17 @@ export const actionRegisterEnergySite = defineCreateObjectAction({
   },
 });
 
-export const actionVerifyGridTariff = defineCreateObjectAction({
-  objectType: objGridInterconnection,
-  apiName: "verify-grid-tariff",
-  displayName: "Verify Grid Tariff",
-  description: "Marks an interconnection record as tariff-verified after regulatory review.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsic3512ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISIC-3512 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    interconnectionId: reqStr(),
-    gridOperatorCode: reqStr(),
-    tariffClass: reqStr(),
-    verifiedAt: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -347,55 +382,17 @@ export const actionVerifyGridTariff = defineCreateObjectAction({
   },
 });
 
-export const actionScreenBatteryDispatch = defineCreateObjectAction({
-  objectType: objBatteryDispatch,
-  apiName: "screen-battery-dispatch",
-  displayName: "Screen Battery Dispatch",
-  description: "Applies grid-instability screening to a dispatch event and records the stability score.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsic3512CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISIC-3512.",
   status: "active",
   parameterConfiguration: {
-    dispatchId: reqStr(),
-    dispatchedKwh: reqDbl(),
-    dispatchDirection: reqStr(),
-    stabilityScreenScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFinalizeSettlement = defineCreateObjectAction({
-  objectType: objSettlementRecord,
-  apiName: "finalize-settlement",
-  displayName: "Finalize Settlement",
-  description: "Finalizes a settlement record by computing the community-benefit score and locking the financial amount.",
-  status: "active",
-  parameterConfiguration: {
-    settlementId: reqStr(),
-    settlementPeriod: reqStr(),
-    totalAmountYen: reqDbl(),
-    communityBenefitScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateGridPolicy = defineCreateObjectAction({
-  objectType: objGridPolicyGovernor,
-  apiName: "activate-grid-policy",
-  displayName: "Activate Grid Policy",
-  description: "Activates a grid-policy governor record to begin constraining dispatch decisions.",
-  status: "active",
-  parameterConfiguration: {
-    governorId: reqStr(),
-    policyName: reqStr(),
-    stabilityThreshold: reqDbl(),
-    effectiveFrom: reqTs(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergyAsset } from './EnergyAsset.js';
-import type { GridInterconnection } from './GridInterconnection.js';
-import type { BatteryDispatch } from './BatteryDispatch.js';
-import type { SettlementRecord } from './SettlementRecord.js';
+import type { Isic3512ConceptNode } from './Isic3512ConceptNode.js';
+import type { Isic3512Receipt } from './Isic3512Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,56 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnergySite {
+export namespace Isic3512SchemeEntry {
   export type PropertyKeys =
-    | 'capacityKw'
-    | 'commissionedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'dispatchId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'latitude'
-    | 'longitude'
-    | 'settlementId'
-    | 'siteId'
-    | 'siteName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assets: EnergyAsset.ObjectSet;
-    readonly interconnections: GridInterconnection.ObjectSet;
-    readonly site: $SingleLinkAccessor<BatteryDispatch>;
-    readonly siteRef4: $SingleLinkAccessor<SettlementRecord>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic3512ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic3512Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKw'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly capacityKw: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchId'
-     */
-    readonly dispatchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,39 +88,33 @@ export namespace EnergySite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'RevisionLabel'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementId'
+     *   display name: 'SchemeCode'
      */
-    readonly settlementId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteName'
-     */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace EnergySite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnergySite, EnergySite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3512SchemeEntry, Isic3512SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergySite.Props = keyof EnergySite.Props,
-  > = $Osdk.Instance<EnergySite, OPTIONS, K>;
+    K extends keyof Isic3512SchemeEntry.Props = keyof Isic3512SchemeEntry.Props,
+  > = $Osdk.Instance<Isic3512SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergySite.Props = keyof EnergySite.Props,
+    K extends keyof Isic3512SchemeEntry.Props = keyof Isic3512SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnergySite extends $ObjectTypeDefinition {
+export interface Isic3512SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnergySite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isic3512SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnergySite.ObjectSet;
-    props: EnergySite.Props;
-    linksType: EnergySite.Links;
-    strictProps: EnergySite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'EnergySite';
-    description: 'A physical location hosting renewable-energy generation or storage assets, registered under ISIC 3512 transmission and distribution.';
-    displayName: 'Energy Site';
+    objectSet: Isic3512SchemeEntry.ObjectSet;
+    props: Isic3512SchemeEntry.Props;
+    linksType: Isic3512SchemeEntry.Links;
+    strictProps: Isic3512SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic3512SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-3512).';
+    displayName: 'ISIC-3512 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,45 +166,45 @@ export interface EnergySite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assets: $ObjectMetadata.Link<EnergyAsset, true>;
-      interconnections: $ObjectMetadata.Link<GridInterconnection, true>;
-      site: $ObjectMetadata.Link<BatteryDispatch, false>;
-      siteRef4: $ObjectMetadata.Link<SettlementRecord, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic3512ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic3512Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKw'
+       *   display name: 'CanonicalParentScheme'
        */
-      capacityKw: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchId'
-       */
-      dispatchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,39 +226,33 @@ export interface EnergySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'RepositoryAnchorId'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'RevisionLabel'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementId'
+       *   display name: 'SchemeCode'
        */
-      settlementId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteName'
-       */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface EnergySite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EnergySite';
+    rid: 'ri.Isic3512SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnergySite = {
+export const Isic3512SchemeEntry = {
   type: 'object',
-  apiName: 'EnergySite',
+  apiName: 'Isic3512SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnergySite',
+    rid: 'ri.Isic3512SchemeEntry',
   },
-} satisfies EnergySite & { internalDoNotUseMetadata: { rid: string } } as EnergySite;
+} satisfies Isic3512SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic3512SchemeEntry;

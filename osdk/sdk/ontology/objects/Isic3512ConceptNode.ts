@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergySite } from './EnergySite.js';
+import type { Isic3512SchemeEntry } from './Isic3512SchemeEntry.js';
+import type { Isic3512CrosswalkEdge } from './Isic3512CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnergyAsset {
+export namespace Isic3512ConceptNode {
   export type PropertyKeys =
-    | 'assetId'
-    | 'assetType'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installedAt'
-    | 'isOperational'
-    | 'maintenanceIntervalDays'
-    | 'ratedCapacityKw'
-    | 'siteId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly site: $SingleLinkAccessor<EnergySite>;
+    readonly crosswalkEdges: Isic3512CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assetId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssetType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace EnergyAsset {
     /**
      *   property status: active
      *
-     *   display name: 'InstalledAt'
+     *   display name: 'HierarchyDepth'
      */
-    readonly installedAt: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceIntervalDays'
+     *   display name: 'ParentConceptCode'
      */
-    readonly maintenanceIntervalDays: $PropType['integer'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatedCapacityKw'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ratedCapacityKw: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace EnergyAsset {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnergyAsset, EnergyAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3512ConceptNode, Isic3512ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergyAsset.Props = keyof EnergyAsset.Props,
-  > = $Osdk.Instance<EnergyAsset, OPTIONS, K>;
+    K extends keyof Isic3512ConceptNode.Props = keyof Isic3512ConceptNode.Props,
+  > = $Osdk.Instance<Isic3512ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergyAsset.Props = keyof EnergyAsset.Props,
+    K extends keyof Isic3512ConceptNode.Props = keyof Isic3512ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnergyAsset extends $ObjectTypeDefinition {
+export interface Isic3512ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnergyAsset';
-  primaryKeyApiName: 'assetId';
+  apiName: 'Isic3512ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnergyAsset.ObjectSet;
-    props: EnergyAsset.Props;
-    linksType: EnergyAsset.Links;
-    strictProps: EnergyAsset.StrictProps;
-    requiredProps: 'assetId';
-    apiName: 'EnergyAsset';
-    description: 'A physical generation or storage asset (solar panel, battery unit, etc.) deployed at an energy site.';
-    displayName: 'Energy Asset';
+    objectSet: Isic3512ConceptNode.ObjectSet;
+    props: Isic3512ConceptNode.Props;
+    linksType: Isic3512ConceptNode.Links;
+    strictProps: Isic3512ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic3512ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-3512 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface EnergyAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<EnergySite, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic3512CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assetId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'CanonicalLabel'
        */
-      assetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssetType'
+       *   display name: 'CanonicalTargetId'
        */
-      assetType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface EnergyAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstalledAt'
+       *   display name: 'HierarchyDepth'
        */
-      installedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceIntervalDays'
+       *   display name: 'ParentConceptCode'
        */
-      maintenanceIntervalDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatedCapacityKw'
+       *   display name: 'RepositoryAnchorId'
        */
-      ratedCapacityKw: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface EnergyAsset extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EnergyAsset';
+    rid: 'ri.Isic3512ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assetId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnergyAsset = {
+export const Isic3512ConceptNode = {
   type: 'object',
-  apiName: 'EnergyAsset',
+  apiName: 'Isic3512ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assetId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnergyAsset',
+    rid: 'ri.Isic3512ConceptNode',
   },
-} satisfies EnergyAsset & { internalDoNotUseMetadata: { rid: string } } as EnergyAsset;
+} satisfies Isic3512ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic3512ConceptNode;

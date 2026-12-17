@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergySite } from './EnergySite.js';
-import type { GridPolicyGovernor } from './GridPolicyGovernor.js';
+import type { Isic3512ConceptNode } from './Isic3512ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BatteryDispatch {
+export namespace Isic3512CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatchDirection'
-    | 'dispatchedAt'
-    | 'dispatchedKwh'
-    | 'dispatchId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isScreened'
-    | 'stabilityScreenScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatches: EnergySite.ObjectSet;
-    readonly governor: $SingleLinkAccessor<GridPolicyGovernor>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3512ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,27 +58,9 @@ export namespace BatteryDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchDirection'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatchDirection: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedKwh'
-     */
-    readonly dispatchedKwh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchId'
-     */
-    readonly dispatchId: $PropType['string'];
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace BatteryDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsScreened'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isScreened: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StabilityScreenScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stabilityScreenScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace BatteryDispatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BatteryDispatch, BatteryDispatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3512CrosswalkEdge, Isic3512CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatteryDispatch.Props = keyof BatteryDispatch.Props,
-  > = $Osdk.Instance<BatteryDispatch, OPTIONS, K>;
+    K extends keyof Isic3512CrosswalkEdge.Props = keyof Isic3512CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3512CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BatteryDispatch.Props = keyof BatteryDispatch.Props,
+    K extends keyof Isic3512CrosswalkEdge.Props = keyof Isic3512CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BatteryDispatch extends $ObjectTypeDefinition {
+export interface Isic3512CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BatteryDispatch';
-  primaryKeyApiName: 'dispatchId';
+  apiName: 'Isic3512CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BatteryDispatch.ObjectSet;
-    props: BatteryDispatch.Props;
-    linksType: BatteryDispatch.Links;
-    strictProps: BatteryDispatch.StrictProps;
-    requiredProps: 'dispatchId';
-    apiName: 'BatteryDispatch';
-    description: 'A dispatch event for stored energy from a battery asset, tracking charge/discharge cycles and grid-stability screening results.';
-    displayName: 'Battery Dispatch';
+    objectSet: Isic3512CrosswalkEdge.ObjectSet;
+    props: Isic3512CrosswalkEdge.Props;
+    linksType: Isic3512CrosswalkEdge.Links;
+    strictProps: Isic3512CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3512CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3512 concepts to external registries.';
+    displayName: 'ISIC-3512 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface BatteryDispatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatches: $ObjectMetadata.Link<EnergySite, true>;
-      governor: $ObjectMetadata.Link<GridPolicyGovernor, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3512ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dispatchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,27 +193,9 @@ export interface BatteryDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchDirection'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatchDirection: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedKwh'
-       */
-      dispatchedKwh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchId'
-       */
-      dispatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface BatteryDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsScreened'
+       *   display name: 'OntologyVerificationState'
        */
-      isScreened: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StabilityScreenScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      stabilityScreenScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface BatteryDispatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BatteryDispatch';
+    rid: 'ri.Isic3512CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'dispatchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BatteryDispatch = {
+export const Isic3512CrosswalkEdge = {
   type: 'object',
-  apiName: 'BatteryDispatch',
+  apiName: 'Isic3512CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dispatchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BatteryDispatch',
+    rid: 'ri.Isic3512CrosswalkEdge',
   },
-} satisfies BatteryDispatch & { internalDoNotUseMetadata: { rid: string } } as BatteryDispatch;
+} satisfies Isic3512CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3512CrosswalkEdge;
